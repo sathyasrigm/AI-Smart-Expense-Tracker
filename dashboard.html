@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Smart Expense Tracker - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>💰 Tracker</h2>
+    <button onclick="toggleDarkMode()">🌙 Dark Mode</button>
+    <button onclick="clearAll()">🗑 Clear All</button>
+    <button onclick="logout()">🚪 Logout</button>
+</div>
+
+<div class="main">
+
+    <h1>Welcome, <span id="username"></span> 👋</h1>
+    <p id="dateTime"></p>
+
+    <!-- SUMMARY CARDS -->
+    <div class="summary">
+        <div class="card">
+            <h3>Total Expenses</h3>
+            <p>₹ <span id="totalAmount">0</span></p>
+        </div>
+
+        <div class="card">
+            <h3>Total Transactions</h3>
+            <p><span id="totalCount">0</span></p>
+        </div>
+
+        <div class="card">
+            <h3>Highest Category</h3>
+            <p id="topCategory">-</p>
+        </div>
+    </div>
+
+    <!-- BUDGET SECTION -->
+    <div class="budget-box">
+        <h3>Monthly Budget</h3>
+        <input type="number" id="budgetInput" placeholder="Enter Budget">
+        <button onclick="setBudget()">Set Budget</button>
+        <div class="progress">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <p id="budgetStatus"></p>
+    </div>
+
+    <!-- ADD EXPENSE -->
+    <div class="add-box">
+        <input type="text" id="title" placeholder="Title">
+        <input type="number" id="amount" placeholder="Amount">
+        <select id="category">
+            <option>Food</option>
+            <option>Transport</option>
+            <option>Shopping</option>
+            <option>Bills</option>
+            <option>Other</option>
+        </select>
+        <button onclick="addExpense()">Add Expense</button>
+    </div>
+
+    <!-- RECENT TRANSACTIONS -->
+    <h2>Recent Transactions</h2>
+    <ul id="expenseList"></ul>
+
+    <!-- AI INSIGHT -->
+    <div class="ai-box">
+        <h3>🤖 AI Smart Insight</h3>
+        <p id="aiInsight">Start tracking to get insights.</p>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
